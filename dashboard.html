@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم Oven'd Pizza 🍕</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f4f6f9; padding: 20px; direction: rtl; }
+        .section-card { background: white; padding: 20px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: center; vertical-align: middle; }
+        th { background-color: #e63946; color: white; }
+        input, select, textarea { width: 100%; padding: 8px; margin: 5px 0; box-sizing: border-box; border-radius: 6px; border: 1px solid #ccc; font-family: inherit; }
+        button { background: #e63946; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        button:hover { opacity: 0.9; }
+        button.secondary { background: #555; }
+        button.small-btn { padding: 5px 10px; font-size: 13px; }
+        h1 { margin-bottom: 10px; }
+        h2 { display: flex; align-items: center; gap: 8px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+        @media(max-width: 900px){ .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+        /* مدير الصور */
+        .image-manager {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 10px 0;
+            min-height: 40px;
+            padding: 10px;
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+        }
+        .image-thumb {
+            position: relative;
+            width: 80px;
+            height: 80px;
+        }
+        .image-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        .image-thumb .remove-img-btn {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            background: #e63946;
+            color: #fff;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 2px solid #fff;
+            padding: 0;
+        }
+        .image-add-controls {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .image-add-controls input[type="text"] { flex: 1; margin: 0; min-width: 200px; }
+        .image-add-controls input[type="file"] { display: none; }
+        .upload-label-btn {
+            background: #555;
+            color: #fff;
+            padding: 9px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+        .upload-status { font-size: 12px; color: #888; }
+
+        .options-table-row input { margin: 0; }
+        .status-msg { font-size: 13px; margin-top: 8px; color: green; min-height: 16px; }
+        .no-data-row { color: #999; font-style: italic; }
+    </style>
+</head>
+<body>
+
+    <div style="max-width: 1300px; margin: 0 auto;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap: wrap; gap: 10px;">
+            <h1>لوحة الإدارة والمراقبة والتحكم بالمنيو 🍕</h1>
+            <button onclick="logoutAdmin()" class="secondary" style="padding:10px 18px;"><i class="fa-solid fa-arrow-right-from-bracket"></i> تسجيل الخروج</button>
+        </div>
+
+        <!-- ==================== الطلبات ==================== -->
+        <div class="section-card">
+            <h2>📥 الطلبات الحالية ودورة الدفع الإلكتروني</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>رقم الطلب</th>
+                        <th>وقت الطلب</th>
+                        <th>تفاصيل الوجبات والتخصيص</th>
+                        <th>المجموع الإجمالي</th>
+                        <th>طريقة الدفع</th>
+                        <th>ملاحظات الزبون</th>
+                        <th>الحالة</th>
+                        <th>حذف</th>
+                    </tr>
+                </thead>
+                <tbody id="ordersTableBody"></tbody>
+            </table>
+        </div>
+
+        <!-- ==================== إضافة / تحديث بيتزا + خياراتها العامة ==================== -->
+        <div class="section-card">
+            <h2>✨ إضافة / تحديث وجبة بيتزا بالمنيو</h2>
+            <form id="pizzaForm" onsubmit="savePizza(event)">
+                <div class="grid-2">
+                    <input type="text" id="pizzaId" placeholder="معرف الوجبة الفريد (مثال: supreme)" required>
+                    <input type="text" id="pizzaTitle" placeholder="اسم البيتزا" required>
+                </div>
+
+                <select id="pizzaCategory" required>
+                    <option value="classic">كلاسيك</option>
+                    <option value="meat">لحوم وببروني</option>
+                    <option value="veggie">خضروات ونباتي</option>
+                </select>
+
+                <textarea id="pizzaDesc" placeholder="وصف المكونات الأساسية للبيتزا" required></textarea>
+
+                <label style="font-weight:bold; font-size:14px; display:block; margin-top:10px;">🖼️ صور البيتزا (يمكن إضافة أكثر من صورة):</label>
+                <div class="image-add-controls">
+                    <label class="upload-label-btn">
+                        رفع صورة من جهازك <i class="fa-solid fa-upload"></i>
+                        <input type="file" id="imageFileInput" accept="image/*" onchange="handleImageUpload(event)">
+                    </label>
+                    <input type="text" id="imageUrlInput" placeholder="أو ألصق رابط صورة هنا ثم اضغط إضافة">
+                    <button type="button" class="secondary" onclick="addImageUrl()">إضافة رابط</button>
+                </div>
+                <span class="upload-status" id="uploadStatus"></span>
+                <div class="image-manager" id="imageManager"></div>
+
+                <div class="grid-3">
+                    <input type="number" step="0.01" id="pSmall" placeholder="سعر الحجم الصغير" required>
+                    <input type="number" step="0.01" id="pMedium" placeholder="سعر الحجم الوسط" required>
+                    <input type="number" step="0.01" id="pLarge" placeholder="سعر الحجم الكبير" required>
+                </div>
+                <button type="submit" style="margin-top:10px;">حفظ وتحديث الوجبة بالموقع</button>
+                <button type="button" class="secondary" onclick="resetPizzaForm()" style="margin-top:10px; margin-right: 8px;">مسح الفورم</button>
+            </form>
+
+            <hr style="margin: 30px 0; border: none; border-top: 2px dashed #eee;">
+
+            <h2 style="font-size:18px;">🍞 خيارات العجين المتاحة لكل البيتزا (يظهر سعرها كإضافة عند العميل)</h2>
+            <form onsubmit="saveOption(event, 'crust')">
+                <div class="grid-2">
+                    <input type="text" id="crustId" placeholder="معرف فريد (مثال: thin)" required>
+                    <input type="text" id="crustName" placeholder="اسم نوع العجين" required>
+                </div>
+                <div class="grid-3">
+                    <input type="number" step="0.01" id="crustSmall" placeholder="سعر إضافي (صغير)" required>
+                    <input type="number" step="0.01" id="crustMedium" placeholder="سعر إضافي (وسط)" required>
+                    <input type="number" step="0.01" id="crustLarge" placeholder="سعر إضافي (كبير)" required>
+                </div>
+                <button type="submit" style="margin-top:8px;">حفظ نوع العجين</button>
+            </form>
+            <table>
+                <thead><tr><th>الاسم</th><th>صغير</th><th>وسط</th><th>كبير</th><th>حذف</th></tr></thead>
+                <tbody id="crustTableBody"></tbody>
+            </table>
+
+            <hr style="margin: 30px 0; border: none; border-top: 2px dashed #eee;">
+
+            <h2 style="font-size:18px;">🧀 الإضافات المتاحة لكل البيتزا (التوبينج)</h2>
+            <form onsubmit="saveOption(event, 'topping')">
+                <div class="grid-2">
+                    <input type="text" id="toppingId" placeholder="معرف فريد (مثال: olives)" required>
+                    <input type="text" id="toppingName" placeholder="اسم الإضافة" required>
+                </div>
+                <div class="grid-3">
+                    <input type="number" step="0.01" id="toppingSmall" placeholder="سعر إضافي (صغير)" required>
+                    <input type="number" step="0.01" id="toppingMedium" placeholder="سعر إضافي (وسط)" required>
+                    <input type="number" step="0.01" id="toppingLarge" placeholder="سعر إضافي (كبير)" required>
+                </div>
+                <button type="submit" style="margin-top:8px;">حفظ الإضافة</button>
+            </form>
+            <table>
+                <thead><tr><th>الاسم</th><th>صغير</th><th>وسط</th><th>كبير</th><th>حذف</th></tr></thead>
+                <tbody id="toppingTableBody"></tbody>
+            </table>
+        </div>
+
+        <!-- ==================== عرض المنيو الحالي ==================== -->
+        <div class="section-card">
+            <h2>📜 وجبات البيتزا المعروضة حالياً بالموقع</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>صورة الغلاف</th>
+                        <th>المعرف</th>
+                        <th>اسم الوجبة</th>
+                        <th>التصنيف</th>
+                        <th>الأسعار (صغير/وسط/كبير)</th>
+                        <th>التحكم والعمليات</th>
+                    </tr>
+                </thead>
+                <tbody id="menuTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const SERVER_URL = "http://127.0.0.1:8080/api";
+
+        // ============== حماية الصفحة بكلمة سر ==============
+        const adminToken = sessionStorage.getItem("admin_token");
+        if (!adminToken) {
+            window.location.href = "login.html";
+        }
+
+        // دالة fetch مخصصة لطلبات الأدمن: تضيف تذكرة الدخول تلقائياً
+        // وتحوّل المستخدم لصفحة تسجيل الدخول لو التذكرة غير صالحة (انتهت بإعادة تشغيل السيرفر مثلاً)
+        async function adminFetch(url, options = {}) {
+            options.headers = Object.assign({}, options.headers, { "X-Admin-Token": adminToken });
+            const res = await fetch(url, options);
+            if (res.status === 401) {
+                sessionStorage.removeItem("admin_token");
+                alert("انتهت صلاحية جلسة الدخول، يرجى تسجيل الدخول مرة أخرى");
+                window.location.href = "login.html";
+                throw new Error("Unauthorized");
+            }
+            return res;
+        }
+
+        function logoutAdmin() {
+            sessionStorage.removeItem("admin_token");
+            window.location.href = "login.html";
+        }
+
+        // مصفوفة الصور الحالية الخاصة بالفورم المفتوح حالياً
+        let currentImages = [];
+
+        // آخر نسخة محمّلة من بيانات المنيو (تُستخدم عند الضغط على "تعديل")
+        let lastLoadedMenu = [];
+
+        // ============== تحميل كل بيانات الداشبورد ==============
+        async function loadDashboardData() {
+            await loadOrders();
+            await loadMenuAndOptions();
+        }
+
+        // تنسيق وقت/تاريخ الطلب بشكل مقروء بالعربي
+        function formatOrderTime(isoString) {
+            try {
+                const d = new Date(isoString);
+                if (isNaN(d.getTime())) return isoString || "-";
+                const datePart = d.toLocaleDateString("ar-EG", { day: "2-digit", month: "2-digit", year: "numeric" });
+                const timePart = d.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+                return `${datePart}<br><small style="color:#888;">${timePart}</small>`;
+            } catch (e) {
+                return isoString || "-";
+            }
+        }
+
+        async function loadOrders() {
+            try {
+                const resOrders = await adminFetch(`${SERVER_URL}/admin/orders`);
+                const orders = await resOrders.json();
+                const oBody = document.getElementById("ordersTableBody");
+                oBody.innerHTML = "";
+
+                if (orders.length === 0) {
+                    oBody.innerHTML = `<tr><td colspan="8" class="no-data-row">لا توجد طلبات حالياً</td></tr>`;
+                    return;
+                }
+
+                orders.forEach(o => {
+                    let itemsHtml = "";
+                    o.items.forEach(i => {
+                        const crustTxt = i.crustName || i.crust || "إفتراضي";
+                        const toppingsArr = i.toppingsNames || i.toppings || [];
+                        const toppingsTxt = toppingsArr.length ? toppingsArr.join(', ') : 'بدون';
+                        const notesTxt = i.notes ? ` | ملاحظة: ${i.notes}` : '';
+                        itemsHtml += `• ${i.title} (${i.size}) ×${i.qty || 1} - عجين: ${crustTxt} [إضافات: ${toppingsTxt}]${notesTxt}<br>`;
+                    });
+
+                    const statuses = ["طلب جديد", "في الفرن 🍕🔥", "مع الديليفري 🚗", "تم التوصيل ✅"];
+                    let selectHtml = `<select onchange="updateStatus(${o.id}, this.value)">`;
+                    statuses.forEach(st => selectHtml += `<option value="${st}" ${o.status===st?'selected':''}>${st}</option>`);
+                    selectHtml += `</select>`;
+
+                    oBody.innerHTML += `
+                        <tr>
+                            <td>#${o.id}</td>
+                            <td style="font-size:12.5px; white-space:nowrap;">${formatOrderTime(o.timestamp)}</td>
+                            <td style="text-align:right; font-size:13px;">${itemsHtml}</td>
+                            <td>${o.total_price.toFixed(2)} ر.س</td>
+                            <td><b style="color:green;">${o.payment_method}</b></td>
+                            <td>${o.notes || 'لا يوجد'}</td>
+                            <td>${selectHtml}</td>
+                            <td><button class="small-btn" onclick="deleteOrder(${o.id})" title="حذف الطلب نهائياً"><i class="fa-solid fa-trash"></i></button></td>
+                        </tr>
+                    `;
+                });
+            } catch (err) {
+                console.error("فشل تحميل الطلبات:", err);
+            }
+        }
+
+        async function deleteOrder(orderId) {
+            if (!confirm("هل أنت متأكد من حذف هذا الطلب نهائياً؟ لا يمكن التراجع عن هذا الإجراء.")) return;
+            try {
+                const res = await adminFetch(`${SERVER_URL}/admin/orders/${orderId}`, { method: "DELETE" });
+                const result = await res.json();
+                if (result.status === "success") {
+                    loadOrders();
+                } else {
+                    alert("حدث خطأ أثناء الحذف: " + result.message);
+                }
+            } catch (err) {
+                console.error(err);
+                alert("فشل الاتصال بالسيرفر أثناء حذف الطلب");
+            }
+        }
+
+        async function loadMenuAndOptions() {
+            try {
+                const resMenu = await fetch(`${SERVER_URL}/menu`);
+                const data = await resMenu.json();
+                lastLoadedMenu = data.menu;
+
+                // ---- المنيو ----
+                const mBody = document.getElementById("menuTableBody");
+                mBody.innerHTML = "";
+                if (data.menu.length === 0) {
+                    mBody.innerHTML = `<tr><td colspan="6" class="no-data-row">لا توجد وجبات بالمنيو</td></tr>`;
+                } else {
+                    data.menu.forEach(p => {
+                        const cover = (p.images || "").split(",")[0] || "https://via.placeholder.com/60";
+                        const catLabel = { classic: 'كلاسيك', meat: 'لحوم', veggie: 'نباتي' }[p.category] || p.category;
+                        mBody.innerHTML += `
+                            <tr>
+                                <td><img src="${cover}" style="width:55px; height:55px; object-fit:cover; border-radius:8px;"></td>
+                                <td>${p.id}</td>
+                                <td>${p.title}</td>
+                                <td>${catLabel}</td>
+                                <td>${p.prices.small} / ${p.prices.medium} / ${p.prices.large} ر.س</td>
+                                <td>
+                                    <button class="small-btn secondary" onclick="editPizzaById('${p.id}')">تعديل</button>
+                                    <button class="small-btn" onclick="deletePizza('${p.id}')">حذف</button>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                }
+
+                // ---- العجين ----
+                const cBody = document.getElementById("crustTableBody");
+                cBody.innerHTML = "";
+                if (data.crusts.length === 0) {
+                    cBody.innerHTML = `<tr><td colspan="5" class="no-data-row">لا توجد أنواع عجين مضافة</td></tr>`;
+                } else {
+                    data.crusts.forEach(c => {
+                        cBody.innerHTML += `
+                            <tr>
+                                <td>${c.name}</td>
+                                <td>${c.prices.small.toFixed(2)}</td>
+                                <td>${c.prices.medium.toFixed(2)}</td>
+                                <td>${c.prices.large.toFixed(2)}</td>
+                                <td><button class="small-btn" onclick="deleteOption('crust', '${c.id}')"><i class="fa-solid fa-trash"></i></button></td>
+                            </tr>
+                        `;
+                    });
+                }
+
+                // ---- الإضافات ----
+                const tBody = document.getElementById("toppingTableBody");
+                tBody.innerHTML = "";
+                if (data.toppings.length === 0) {
+                    tBody.innerHTML = `<tr><td colspan="5" class="no-data-row">لا توجد إضافات مضافة</td></tr>`;
+                } else {
+                    data.toppings.forEach(t => {
+                        tBody.innerHTML += `
+                            <tr>
+                                <td>${t.name}</td>
+                                <td>${t.prices.small.toFixed(2)}</td>
+                                <td>${t.prices.medium.toFixed(2)}</td>
+                                <td>${t.prices.large.toFixed(2)}</td>
+                                <td><button class="small-btn" onclick="deleteOption('topping', '${t.id}')"><i class="fa-solid fa-trash"></i></button></td>
+                            </tr>
+                        `;
+                    });
+                }
+            } catch (err) {
+                console.error("فشل تحميل المنيو والخيارات:", err);
+            }
+        }
+
+        // ============== مدير الصور (رفع ملف / إضافة رابط / حذف / عرض) ==============
+        function renderImageManager() {
+            const box = document.getElementById("imageManager");
+            box.innerHTML = "";
+            if (currentImages.length === 0) {
+                box.innerHTML = `<span style="color:#999; font-size:13px;">لم تتم إضافة أي صور بعد</span>`;
+                return;
+            }
+            currentImages.forEach((src, idx) => {
+                const thumb = document.createElement("div");
+                thumb.className = "image-thumb";
+                thumb.innerHTML = `
+                    <img src="${src}" alt="صورة ${idx+1}">
+                    <button type="button" class="remove-img-btn" onclick="removeImage(${idx})">&times;</button>
+                `;
+                box.appendChild(thumb);
+            });
+        }
+
+        function addImageUrl() {
+            const input = document.getElementById("imageUrlInput");
+            const url = input.value.trim();
+            if (!url) return;
+            currentImages.push(url);
+            input.value = "";
+            renderImageManager();
+        }
+
+        function removeImage(idx) {
+            currentImages.splice(idx, 1);
+            renderImageManager();
+        }
+
+        async function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const statusSpan = document.getElementById("uploadStatus");
+            statusSpan.innerText = "جاري رفع الصورة...";
+
+            const formData = new FormData();
+            formData.append("file", file);
+
+            try {
+                const res = await adminFetch(`${SERVER_URL}/admin/upload`, {
+                    method: "POST",
+                    body: formData
+                });
+                const data = await res.json();
+
+                if (data.status === "success") {
+                    // نبني الرابط الكامل لكي يعمل من أي صفحة بالموقع
+                    const fullUrl = data.url.startsWith("http") ? data.url : `http://127.0.0.1:8080${data.url}`;
+                    currentImages.push(fullUrl);
+                    renderImageManager();
+                    statusSpan.innerText = "✅ تم رفع الصورة بنجاح";
+                } else {
+                    statusSpan.innerText = "❌ فشل الرفع: " + data.message;
+                }
+            } catch (err) {
+                console.error(err);
+                statusSpan.innerText = "❌ فشل الاتصال بالسيرفر أثناء الرفع";
+            }
+
+            event.target.value = "";
+            setTimeout(() => statusSpan.innerText = "", 3000);
+        }
+
+        // ============== إدارة فورم البيتزا (إضافة / تعديل) ==============
+        function resetPizzaForm() {
+            document.getElementById("pizzaForm").reset();
+            document.getElementById("pizzaId").disabled = false;
+            currentImages = [];
+            renderImageManager();
+        }
+
+        function editPizzaById(id) {
+            const p = lastLoadedMenu.find(item => item.id === id);
+            if (!p) return;
+            editPizza(p);
+        }
+
+        function editPizza(p) {
+            document.getElementById("pizzaId").value = p.id;
+            document.getElementById("pizzaId").disabled = true; // المعرف لا يتغير عند التعديل
+            document.getElementById("pizzaTitle").value = p.title;
+            document.getElementById("pizzaCategory").value = p.category || "classic";
+            document.getElementById("pizzaDesc").value = p.desc;
+            document.getElementById("pSmall").value = p.prices.small;
+            document.getElementById("pMedium").value = p.prices.medium;
+            document.getElementById("pLarge").value = p.prices.large;
+
+            currentImages = (p.images || "").split(",").map(s => s.trim()).filter(Boolean);
+            renderImageManager();
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        async function savePizza(e) {
+            e.preventDefault();
+
+            if (currentImages.length === 0) {
+                alert("يرجى إضافة صورة واحدة على الأقل للبيتزا (برفع ملف أو رابط)");
+                return;
+            }
+
+            const payload = {
+                id: document.getElementById("pizzaId").value.trim(),
+                title: document.getElementById("pizzaTitle").value,
+                category: document.getElementById("pizzaCategory").value,
+                desc: document.getElementById("pizzaDesc").value,
+                images: currentImages.join(","),
+                price_small: document.getElementById("pSmall").value,
+                price_medium: document.getElementById("pMedium").value,
+                price_large: document.getElementById("pLarge").value
+            };
+
+            try {
+                const res = await adminFetch(`${SERVER_URL}/admin/menu`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                const result = await res.json();
+                if (result.status === "success") {
+                    alert("تم الحفظ بنجاح! ✅");
+                    resetPizzaForm();
+                    document.getElementById("pizzaId").disabled = false;
+                    loadMenuAndOptions();
+                } else {
+                    alert("حدث خطأ: " + result.message);
+                }
+            } catch (err) {
+                console.error(err);
+                alert("فشل الاتصال بالسيرفر، تأكد أن FastAPI يعمل على المنفذ 8080");
+            }
+        }
+
+        async function deletePizza(id) {
+            if(!confirm("هل أنت متأكد من حذف هذه الوجبة؟")) return;
+            await adminFetch(`${SERVER_URL}/admin/menu/${id}`, { method: "DELETE" });
+            loadMenuAndOptions();
+        }
+
+        async function updateStatus(id, status) {
+            await adminFetch(`${SERVER_URL}/admin/orders/${id}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ status })
+            });
+        }
+
+        // ============== إدارة خيارات العجين والإضافات ==============
+        async function saveOption(e, type) {
+            e.preventDefault();
+            const prefix = type === 'crust' ? 'crust' : 'topping';
+            const payload = {
+                type: type,
+                id: document.getElementById(`${prefix}Id`).value.trim(),
+                name: document.getElementById(`${prefix}Name`).value,
+                small: document.getElementById(`${prefix}Small`).value,
+                medium: document.getElementById(`${prefix}Medium`).value,
+                large: document.getElementById(`${prefix}Large`).value
+            };
+
+            try {
+                const res = await adminFetch(`${SERVER_URL}/admin/options`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                const result = await res.json();
+                if (result.status === "success") {
+                    document.getElementById(type === 'crust' ? 'crustId' : 'toppingId').closest('form').reset();
+                    loadMenuAndOptions();
+                } else {
+                    alert("حدث خطأ: " + result.message);
+                }
+            } catch (err) {
+                console.error(err);
+                alert("فشل الاتصال بالسيرفر");
+            }
+        }
+
+        async function deleteOption(type, id) {
+            if(!confirm("هل أنت متأكد من حذف هذا الخيار؟")) return;
+            await adminFetch(`${SERVER_URL}/admin/options/${type}/${id}`, { method: "DELETE" });
+            loadMenuAndOptions();
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderImageManager();
+            loadDashboardData();
+            // تحديث الطلبات تلقائياً كل 15 ثانية لمتابعة الطلبات الجديدة لحظياً
+            setInterval(loadOrders, 15000);
+        });
+    </script>
+</body>
+</html>

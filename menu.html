@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المنيو - Oven'd Pizza 🍕</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="gallery.css">
+    <style>
+        .menu-page-section {
+            padding: 160px 8% 80px;
+            min-height: 100vh;
+        }
+
+        .menu-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .menu-header h1 {
+            font-size: 42px;
+            color: var(--black);
+            margin-top: 10px;
+        }
+
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+
+        .filter-btn {
+            background: var(--white);
+            color: var(--black);
+            border: 1px solid rgba(0,0,0,0.08);
+            padding: 10px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 35px;
+        }
+
+        .gallery-item {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0,0,0,0.02);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+        }
+
+        .item-img-box {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .item-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .item-img-box img {
+            transform: scale(1.08);
+        }
+
+        .item-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: #fff;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .item-info {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .item-info h3 {
+            font-size: 20px;
+            color: var(--black);
+            margin-bottom: 8px;
+        }
+
+        .item-info h3 a {
+            color: inherit;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .item-info h3 a:hover {
+            color: var(--primary);
+        }
+
+        .item-info p {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding-top: 15px;
+        }
+
+        .item-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .add-to-cart-quick {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--light);
+            color: var(--black);
+            border: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: .3s;
+            font-size: 16px;
+        }
+
+        .add-to-cart-quick:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: rotate(90deg);
+        }
+
+        .hide-item {
+            display: none !important;
+        }
+
+        .empty-menu-msg {
+            text-align: center;
+            color: var(--gray);
+            grid-column: 1 / -1;
+            padding: 40px;
+        }
+
+        @media(max-width: 768px) {
+            .menu-page-section {
+                padding-top: 130px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر الموحد -->
+    <header>
+        <div class="logo">
+            <img src="ovend'pizza.jpg" alt="Logo">
+            <span>Oven’d pizza</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="menu.html" class="active">Menu</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="header-buttons">
+            <button id="themeBtn"><i class="fa-solid fa-moon"></i></button>
+            <button class="order-btn">اطلب الآن</button>
+            <div class="menu-btn"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </header>
+
+    <!-- قسم المنيو الرئيسي -->
+    <section class="menu-page-section">
+        <div class="menu-header">
+            <span class="tag">قائمة الطعام التفاعلية</span>
+            <h1>اطلب البيتزا المفضلة لديك 🍕</h1>
+            <p style="color: var(--gray); max-width: 600px; margin: 15px auto 0;">تصفح تشكيلتنا الواسعة من البيتزا، اختر مقاسك ونوع عجينتك والإضافات المفضلة، واطلبها مباشرة</p>
+        </div>
+
+        <!-- أزرار الفلترة -->
+        <div class="filter-container">
+            <button class="filter-btn active" data-filter="all">الكل 🍕</button>
+            <button class="filter-btn" data-filter="classic">كلاسيك</button>
+            <button class="filter-btn" data-filter="meat">لحوم وببروني</button>
+            <button class="filter-btn" data-filter="veggie">خضروات ونباتي</button>
+        </div>
+
+        <div class="menu-grid" id="menuGridContainer">
+            <!-- تُبنى الكروت ديناميكياً من gallery.js بناءً على بيانات الداشبورد -->
+        </div>
+    </section>
+
+    <!-- السلة الجانبية الموحدة -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <h2>
+            <span>سلة التسوق <i class="fa-solid fa-basket-shopping"></i></span>
+            <button id="closeCartBtn" style="background:none; border:none; color:var(--primary); font-size: 22px; cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
+        </h2>
+        <div class="cart-items" id="cartItemsList">
+            <p class="empty-cart-msg">السلة فارغة حالياً</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-price-box">
+                <span>المجموع النهائي:</span>
+                <span id="cartTotalSum">0.00 ر.س</span>
+            </div>
+            <div id="cartButtonsContainer"></div>
+        </div>
+    </div>
+
+    <!-- زر السلة العائم -->
+    <button class="cart-toggle-btn" id="cartToggleBtn">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+
+    <div class="floating chili"><i class="fa-solid fa-pepper-hot"></i></div>
+    <div class="floating pizza"><i class="fa-solid fa-pizza-slice"></i></div>
+    <div class="floating fire"><i class="fa-solid fa-fire"></i></div>
+    <div class="floating star"><i class="fa-solid fa-star"></i></div>
+
+    <div id="toastNotification" class="toast"></div>
+
+    <!-- استدعاء السكربت العام للموقع -->
+    <script src="gallery.js"></script>
+</body>
+</html>

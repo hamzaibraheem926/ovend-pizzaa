@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>contact us</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="gallery.css">
+    <style>
+        /* ستايل مخصص لصفحة اتصل بنا لتبدو فخمة ومتناسقة */
+        .contact-section {
+            padding: 160px 8% 80px;
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 60px;
+            align-items: center;
+        }
+
+        .contact-info h1 {
+            font-size: 45px;
+            margin-bottom: 15px;
+            color: var(--black);
+        }
+
+        .contact-info p {
+            color: var(--gray);
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 35px;
+        }
+
+        .info-cards-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-card {
+            background: var(--white);
+            padding: 20px 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid rgba(0,0,0,0.02);
+            transition: var(--transition);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-card .icon-box {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+        }
+
+        /* تلوين الأيقونات حسب الهوية */
+        .info-card.phone-card .icon-box { background: #ffe5e5; color: var(--primary); }
+        .info-card.whatsapp-card .icon-box { background: #e8f9ec; color: #25d366; }
+        .info-card.location-card .icon-box { background: #e6f0ff; color: #007bff; }
+
+        .info-text h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: var(--black);
+        }
+
+        .info-text span {
+            color: var(--gray);
+            font-size: 15px;
+        }
+
+        /* تنسيق نموذج المراسلة السريع */
+        .contact-form-box {
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .contact-form-box h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: var(--black);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            background: var(--light);
+            border: 2px solid transparent;
+            border-radius: 15px;
+            font-family: inherit;
+            font-size: 15px;
+            color: var(--black);
+            outline: none;
+            transition: .3s;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            background: var(--white);
+            box-shadow: 0 5px 15px rgba(217, 4, 41, 0.05);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            box-shadow: 0 10px 20px rgba(217, 4, 41, 0.2);
+            transition: .3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(217, 4, 41, 0.35);
+        }
+
+        @media(max-width: 992px) {
+            .contact-section {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding-top: 130px;
+            }
+            .contact-info {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="ovend'pizza.jpg" alt="Logo">
+            <span>Oven’d pizza</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="header-buttons">
+            <button id="themeBtn"><i class="fa-solid fa-moon"></i></button>
+            <button class="order-btn">اطلب الآن</button>
+            <div class="menu-btn"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </header>
+
+    <section class="contact-section">
+        
+        <div class="contact-info right">
+            <span class="tag">تواصل معنا</span>
+            <h1>يسعدنا دائماً لقاك وسماع صوتك!</h1>
+            <p>سواء كان لديك استفسار عن وجبة، ترغب في تنسيق طلب خاص للحفلات، أو واجهتك أي ملحوظة، فريق "ovend'pizza " جاهز لخدمتك على مدار الساعة.</p>
+            
+            <div class="info-cards-container">
+                <a href="tel:+201124170700" class="info-card phone-card">
+                    <div class="icon-box"><i class="fa-solid fa-phone"></i></div>
+                    <div class="info-text">
+                        <h3>اتصال هاتفي مباشر</h3>
+                        <span>+201124170700</span>
+                    </div>
+                </a>
+
+                <a href="https://api.whatsapp.com/send?phone=201124170700" target="_blank" class="info-card whatsapp-card">
+                    <div class="icon-box"><i class="fa-brands fa-whatsapp"></i></div>
+                    <div class="info-text">
+                        <h3>مراسلة عبر الواتساب</h3>
+                        <span>دردشة فورية مع خدمة العملاء</span>
+                    </div>
+                </a>
+
+                <div class="info-card location-card" style="flex-direction: column; align-items: flex-start; gap: 15px;">
+    <div style="display: flex; align-items: center; gap: 20px;">
+        <div class="icon-box"><i class="fa-solid fa-location-dot"></i></div>
+        <div class="info-text">
+            <h3>موقعنا ومقرنا الرئيسي</h3>
+            <span>العبور</span>
+        </div>
+    </div>
+    
+    <div class="map-container" style="width: 100%; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14498.77589111818!2d46.6744786!3d24.7135517!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f03890d489783%3A0xcf8da019a3b680f5!2sRiyadh%20Saudi%20Arabia!5e0!3m2!1sen!2seg!4v1710000000000!5m2!1sen!2seg" 
+            width="100%" 
+            height="200" 
+            style="border:0; display: block;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+</div>
+            </div>
+        </div>
+
+        <div class="contact-form-box left">
+            <h2>أرسل لنا رسالة سريعة</h2>
+    <!-- استدعاء مكتبة EmailJS الرسمية في الهيدر أو قبل الفورم -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<!-- نموذج المراسلة المتصل بالجيميل مباشرة -->
+<div class="contact-form-box left">
+    <form id="whatsappContactForm">
+        <div class="form-group">
+            <input type="text" id="cName" placeholder="الاسم الكريم" required>
+        </div>
+        <div class="form-group">
+            <textarea rows="6" id="cMessage" placeholder="اكتب رسالتك أو استفسارك هنا..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">
+            إرسال عبر الواتساب <i class="fa-brands fa-whatsapp"></i>
+        </button>
+    </form>
+</div>
+
+<script>
+document.getElementById('whatsappContactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // جلب القيم المدخلة من العميل
+    const name = document.getElementById('cName').value;
+    const msg = document.getElementById('cMessage').value;
+    
+    // رقم الواتساب الخاص بك (تأكد من تعديله إذا لزم الأمر)
+    const myNumber = "201124170700"; 
+    
+    // صياغة نص الرسالة بشكل منسق واحترافي
+    let text = `*💬 رسالة تواصل جديدة من الموقع*\n\n`;
+    text += `👤 *الاسم:* ${name}\n\n`;
+    text += `📝 *الرسالة:*\n${msg}`;
+    
+    // إنشاء رابط الواتساب الذكي وتشفير النص
+    const whatsappUrl = `https://api.whatsapp.com/send?phone=${myNumber}&text=${encodeURIComponent(text)}`;
+    
+    // فتح الرابط في نافذة جديدة مباشرة
+    window.open(whatsappUrl, "_blank");
+});
+</script>
+        </div>
+    </section>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <h2>
+            <span>سلة التسوق <i class="fa-solid fa-basket-shopping"></i></span>
+            <button id="closeCartBtn" style="background:none; border:none; color:var(--primary); font-size: 22px; cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
+        </h2>
+        <div class="cart-items" id="cartItemsList">
+            <p class="empty-cart-msg">السلة فارغة حالياً</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-price-box">
+                <span>المجموع النهائي:</span>
+                <span id="cartTotalSum">0.00 ر.س</span>
+            </div>
+            <div id="cartButtonsContainer"></div>
+        </div>
+    </div>
+
+    <button class="cart-toggle-btn" id="cartToggleBtn">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+
+    <div id="toastNotification" class="toast">تمت إضافة الوجبة إلى السلة! 🍕</div>
+
+    <script src="gallery.js"></script>
+</body>
+</html>

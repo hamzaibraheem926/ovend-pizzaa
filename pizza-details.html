@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pizza_details</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="gallery.css">
+    <style>
+        .details-section {
+            padding: 140px 8% 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* ===== سلايدر الصور ===== */
+        .slider-container {
+            width: 100%;
+            position: sticky;
+            top: 140px;
+        }
+
+        .slider-main {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            aspect-ratio: 1/1;
+            background: var(--white);
+        }
+
+        .slider-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .3s ease;
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.85);
+            color: var(--primary);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            transition: .25s;
+            z-index: 5;
+        }
+
+        .slider-arrow:hover { background: var(--primary); color: #fff; }
+        .slider-arrow.next { left: 15px; }
+        .slider-arrow.prev { right: 15px; }
+
+        .slider-thumbs {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .slider-thumbs img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+            opacity: .6;
+            transition: .25s;
+            border: 2px solid transparent;
+        }
+
+        .slider-thumbs img:hover { opacity: .9; }
+        .slider-thumbs img.active-thumb {
+            opacity: 1;
+            border-color: var(--primary);
+        }
+
+        /* ===== محتوى التفاصيل ===== */
+        .details-content h1 {
+            font-size: 32px;
+            color: var(--black);
+            margin-bottom: 10px;
+        }
+
+        .details-content .pizza-desc {
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .live-price-box {
+            font-size: 30px;
+            color: var(--primary);
+            font-weight: 800;
+            margin: 15px 0 25px;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .live-price-box small {
+            font-size: 14px;
+            color: var(--gray);
+            font-weight: 400;
+        }
+
+        .option-group {
+            margin: 0 0 22px;
+            background: var(--white);
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .option-group h3 {
+            font-size: 16px;
+            margin-bottom: 14px;
+            color: var(--black);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .option-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: .2s;
+            background: var(--light);
+        }
+
+        .option-row:hover { background: rgba(217, 4, 41, 0.07); }
+
+        .option-row.selected {
+            background: rgba(217, 4, 41, 0.12);
+            box-shadow: inset 0 0 0 2px var(--primary);
+        }
+
+        .option-row label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            color: var(--black);
+            font-size: 14.5px;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .option-row .extra-price {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        .option-row input[type="radio"],
+        .option-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .size-options {
+            display: flex;
+            gap: 12px;
+        }
+
+        .size-options .size-btn {
+            flex: 1;
+            text-align: center;
+            padding: 14px 8px;
+            border-radius: 12px;
+            background: var(--light);
+            cursor: pointer;
+            transition: .2s;
+            border: 2px solid transparent;
+        }
+
+        .size-options .size-btn.selected {
+            border-color: var(--primary);
+            background: rgba(217, 4, 41, 0.1);
+        }
+
+        .size-options .size-btn b {
+            display: block;
+            font-size: 15px;
+            color: var(--black);
+            margin-bottom: 4px;
+        }
+
+        .size-options .size-btn span {
+            font-size: 12.5px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        textarea#orderNotes {
+            width: 100%;
+            min-height: 80px;
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(0,0,0,0.1);
+            font-family: inherit;
+            font-size: 14px;
+            resize: vertical;
+            background: var(--light);
+            color: var(--black);
+        }
+
+        .add-cart-final-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            padding: 17px 30px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 15px 35px rgba(217, 4, 41, 0.3);
+            transition: .3s;
+        }
+
+        .add-cart-final-btn:hover { transform: translateY(-3px); }
+
+        .not-found-box {
+            text-align: center;
+            padding: 100px 20px;
+            grid-column: 1 / -1;
+        }
+
+        @media(max-width: 900px) {
+            .details-section {
+                grid-template-columns: 1fr;
+                padding-top: 120px;
+            }
+            .slider-container { position: static; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="ovend'pizza.jpg" alt="Logo">
+            <span>Oven’d pizza</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="header-buttons">
+            <button id="themeBtn"><i class="fa-solid fa-moon"></i></button>
+            <button class="order-btn">اطلب الآن</button>
+            <div class="menu-btn"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </header>
+
+    <section class="details-section" id="detailsSection">
+
+        <!-- سلايدر الصور -->
+        <div class="slider-container">
+            <div class="slider-main">
+                <img id="mainPizzaImg" src="" alt="بيتزا">
+                <div class="slider-arrow prev" onclick="prevImg()"><i class="fa-solid fa-chevron-right"></i></div>
+                <div class="slider-arrow next" onclick="nextImg()"><i class="fa-solid fa-chevron-left"></i></div>
+            </div>
+            <div class="slider-thumbs" id="sliderThumbs"></div>
+        </div>
+
+        <!-- محتوى التخصيص -->
+        <div class="details-content">
+            <h1 id="pizzaTitle">جاري التحميل...</h1>
+            <p class="pizza-desc" id="pizzaDesc"></p>
+
+            <div class="live-price-box">
+                <span id="finalPriceDisplay">0.00</span> <small>ر.س (السعر النهائي شامل كل اختياراتك)</small>
+            </div>
+
+            <!-- اختيار المقاس -->
+            <div class="option-group">
+                <h3>📐 اختر المقاس</h3>
+                <div class="size-options" id="sizeOptionsContainer"></div>
+            </div>
+
+            <!-- اختيار العجين -->
+            <div class="option-group">
+                <h3>🍞 نوع العجين</h3>
+                <div id="crustContainer"></div>
+            </div>
+
+            <!-- الإضافات -->
+            <div class="option-group">
+                <h3>🍕 إضافات اختيارية</h3>
+                <div id="toppingsContainer"></div>
+            </div>
+
+            <!-- دفتر الملاحظات -->
+            <div class="option-group">
+                <h3>📝 ملاحظاتك على الطلب</h3>
+                <textarea id="orderNotes" placeholder="مثال: من غير بصل، حرّاق زيادة، اقطعها لـ 8 قطع..."></textarea>
+            </div>
+
+            <button onclick="addToCartSpec()" class="add-cart-final-btn">
+                إضافة إلى السلة 🛒 — <span id="btnPriceTag">0.00 ر.س</span>
+            </button>
+        </div>
+
+    </section>
+
+    <!-- السلة الجانبية -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <h2>
+            <span>سلة التسوق <i class="fa-solid fa-basket-shopping"></i></span>
+            <button id="closeCartBtn" style="background:none; border:none; color:var(--primary); font-size: 22px; cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
+        </h2>
+        <div class="cart-items" id="cartItemsList">
+            <p class="empty-cart-msg">السلة فارغة حالياً</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-price-box">
+                <span>المجموع النهائي:</span>
+                <span id="cartTotalSum">0.00 ر.س</span>
+            </div>
+            <div id="cartButtonsContainer"></div>
+        </div>
+    </div>
+
+    <button class="cart-toggle-btn" id="cartToggleBtn">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+
+    <div id="toastNotification" class="toast"></div>
+
+    <script src="gallery.js"></script>
+    <script>
+        // ====================================================
+        // 🍕 منطق صفحة تفاصيل البيتزا والتخصيص الكامل
+        // ====================================================
+        const urlParams = new URLSearchParams(window.location.search);
+        const pizzaId = urlParams.get('id') || urlParams.get('type');
+
+        let selectedPizza = null;
+        let imgList = [];
+        let currentImgIndex = 0;
+        let globalMenuData = { menu: [], crusts: [], toppings: [] };
+        let currentSize = 'small';
+
+        async function loadPizzaDetails() {
+            try {
+                const response = await fetch(`${API_URL}/menu`);
+                globalMenuData = await response.json();
+                selectedPizza = globalMenuData.menu.find(p => p.id === pizzaId);
+
+                if (!selectedPizza) {
+                    document.getElementById("detailsSection").innerHTML = `
+                        <div class="not-found-box">
+                            <h2>عذراً، هذه الوجبة غير متوفرة حالياً 😔</h2>
+                            <p style="margin-top:10px;"><a href="menu.html" style="color:var(--primary); font-weight:700;">رجوع إلى المنيو</a></p>
+                        </div>`;
+                    return;
+                }
+
+                document.getElementById("pizzaTitle").innerText = selectedPizza.title;
+                document.getElementById("pizzaDesc").innerText = selectedPizza.desc;
+
+                // تجهيز قائمة الصور (تدعم رابط واحد أو أكثر مفصولة بفاصلة)
+                imgList = (selectedPizza.images || "").split(",").map(s => s.trim()).filter(Boolean);
+                if (imgList.length === 0) imgList = ["https://via.placeholder.com/600x600?text=Pizza"];
+                currentImgIndex = 0;
+                renderSlider();
+
+                renderSizeOptions();
+                renderCrustOptions();
+                renderToppingsOptions();
+
+                calculatePrice();
+            } catch (err) {
+                console.error("فشل تحميل بيانات البيتزا:", err);
+            }
+        }
+
+        function renderSlider() {
+            document.getElementById("mainPizzaImg").src = imgList[currentImgIndex];
+            const thumbsBox = document.getElementById("sliderThumbs");
+            thumbsBox.innerHTML = "";
+            if (imgList.length > 1) {
+                imgList.forEach((src, idx) => {
+                    const thumb = document.createElement("img");
+                    thumb.src = src;
+                    thumb.className = idx === currentImgIndex ? "active-thumb" : "";
+                    thumb.onclick = () => { currentImgIndex = idx; renderSlider(); };
+                    thumbsBox.appendChild(thumb);
+                });
+            }
+        }
+
+        function nextImg() {
+            if (imgList.length <= 1) return;
+            currentImgIndex = (currentImgIndex + 1) % imgList.length;
+            renderSlider();
+        }
+
+        function prevImg() {
+            if (imgList.length <= 1) return;
+            currentImgIndex = (currentImgIndex - 1 + imgList.length) % imgList.length;
+            renderSlider();
+        }
+
+        function renderSizeOptions() {
+            const box = document.getElementById("sizeOptionsContainer");
+            const sizes = [
+                { key: 'small', label: 'صغير' },
+                { key: 'medium', label: 'وسط' },
+                { key: 'large', label: 'كبير' },
+            ];
+            box.innerHTML = sizes.map(s => `
+                <div class="size-btn ${s.key === currentSize ? 'selected' : ''}" data-size="${s.key}" onclick="selectSize('${s.key}')">
+                    <b>${s.label}</b>
+                    <span>${selectedPizza.prices[s.key].toFixed(2)} ر.س</span>
+                </div>
+            `).join("");
+        }
+
+        function selectSize(size) {
+            currentSize = size;
+            document.querySelectorAll(".size-btn").forEach(el => {
+                el.classList.toggle("selected", el.getAttribute("data-size") === size);
+            });
+            renderSizeOptions();
+            renderCrustOptions();
+            renderToppingsOptions();
+            calculatePrice();
+        }
+
+        function renderCrustOptions() {
+            const crustDiv = document.getElementById("crustContainer");
+            let html = `
+                <div class="option-row selected" data-crust="normal">
+                    <label><input type="radio" name="p-crust" value="normal" data-name="كلاسيك" checked onchange="onCrustChange()"> عجين كلاسيك</label>
+                    <span class="extra-price">مجاني</span>
+                </div>`;
+            globalMenuData.crusts.forEach(c => {
+                const extra = c.prices[currentSize];
+                html += `
+                    <div class="option-row" data-crust="${c.id}">
+                        <label><input type="radio" name="p-crust" value="${c.id}" data-name="${c.name}" onchange="onCrustChange()"> ${c.name}</label>
+                        <span class="extra-price">${extra > 0 ? '+' + extra.toFixed(2) + ' ر.س' : 'مجاني'}</span>
+                    </div>`;
+            });
+            crustDiv.innerHTML = html;
+            attachOptionRowEvents(crustDiv);
+        }
+
+        function onCrustChange() {
+            const crustDiv = document.getElementById("crustContainer");
+            crustDiv.querySelectorAll(".option-row").forEach(row => {
+                const radio = row.querySelector('input[type="radio"]');
+                row.classList.toggle("selected", radio.checked);
+            });
+            calculatePrice();
+        }
+
+        function renderToppingsOptions() {
+            const toppingsDiv = document.getElementById("toppingsContainer");
+            if (globalMenuData.toppings.length === 0) {
+                toppingsDiv.innerHTML = `<p style="color:var(--gray); font-size:13px;">لا توجد إضافات متاحة حالياً</p>`;
+                return;
+            }
+            toppingsDiv.innerHTML = globalMenuData.toppings.map(t => {
+                const extra = t.prices[currentSize];
+                return `
+                    <div class="option-row" data-topping="${t.id}">
+                        <label><input type="checkbox" class="topping-item" value="${t.id}" data-name="${t.name}" onchange="onToppingChange(this)"> ${t.name}</label>
+                        <span class="extra-price">+${extra.toFixed(2)} ر.س</span>
+                    </div>`;
+            }).join("");
+            attachOptionRowEvents(toppingsDiv);
+        }
+
+        function onToppingChange(checkbox) {
+            const row = checkbox.closest(".option-row");
+            row.classList.toggle("selected", checkbox.checked);
+            calculatePrice();
+        }
+
+        // يسمح بالضغط على الصف كله (وليس فقط الراديو/الشيك بوكس) لتحديد الاختيار
+        function attachOptionRowEvents(container) {
+            container.querySelectorAll(".option-row").forEach(row => {
+                row.addEventListener("click", (e) => {
+                    if (e.target.tagName.toLowerCase() === "input") return;
+                    const input = row.querySelector("input");
+                    if (input.type === "radio") {
+                        input.checked = true;
+                        input.dispatchEvent(new Event("change"));
+                    } else {
+                        input.checked = !input.checked;
+                        input.dispatchEvent(new Event("change"));
+                    }
+                });
+            });
+        }
+
+        function calculatePrice() {
+            if (!selectedPizza) return 0;
+            let basePrice = selectedPizza.prices[currentSize];
+
+            const crustRadio = document.querySelector('input[name="p-crust"]:checked');
+            if (crustRadio && crustRadio.value !== 'normal') {
+                const crustObj = globalMenuData.crusts.find(c => c.id === crustRadio.value);
+                if (crustObj) basePrice += crustObj.prices[currentSize];
+            }
+
+            document.querySelectorAll('.topping-item:checked').forEach(cb => {
+                const topObj = globalMenuData.toppings.find(t => t.id === cb.value);
+                if (topObj) basePrice += topObj.prices[currentSize];
+            });
+
+            document.getElementById("finalPriceDisplay").innerText = basePrice.toFixed(2);
+            document.getElementById("btnPriceTag").innerText = basePrice.toFixed(2) + " ر.س";
+            return basePrice;
+        }
+
+        function addToCartSpec() {
+            const crustRadio = document.querySelector('input[name="p-crust"]:checked');
+            const crustName = crustRadio.getAttribute('data-name');
+
+            let selectedToppings = [];
+            document.querySelectorAll('.topping-item:checked').forEach(cb => {
+                selectedToppings.push(cb.getAttribute('data-name'));
+            });
+
+            const sizeLabel = currentSize === 'small' ? 'صغير' : currentSize === 'medium' ? 'وسط' : 'كبير';
+            const notes = document.getElementById("orderNotes").value.trim();
+            const finalPrice = calculatePrice();
+
+            const newItem = {
+                id: selectedPizza.id + "_" + Date.now(),
+                title: selectedPizza.title,
+                size: sizeLabel,
+                crust: crustName,
+                crustName: crustName,
+                toppings: selectedToppings,
+                toppingsNames: selectedToppings,
+                notes: notes,
+                price: finalPrice,
+                qty: 1
+            };
+
+            // الاعتماد على متغير cart ودالة updateCartUI الموجودين في gallery.js
+            cart.push(newItem);
+            localStorage.setItem("restaurant_cart", JSON.stringify(cart));
+            if (typeof updateCartUI === 'function') updateCartUI();
+
+            const toast = document.getElementById("toastNotification");
+            if (toast) {
+                toast.innerText = `تمت إضافة ${selectedPizza.title} (${sizeLabel}) إلى السلة 🛒`;
+                toast.classList.add("show-toast");
+                setTimeout(() => toast.classList.remove("show-toast"), 2200);
+            }
+
+            const sidebar = document.getElementById("cartSidebar");
+            if (sidebar) sidebar.classList.add("open");
+        }
+
+        document.addEventListener("DOMContentLoaded", loadPizzaDetails);
+    </script>
+</body>
+</html>

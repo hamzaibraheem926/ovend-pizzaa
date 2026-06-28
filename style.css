@@ -1,0 +1,1149 @@
+/*=========================
+        GOOGLE FONT
+==========================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/*=========================
+        VARIABLES
+==========================*/
+
+:root{
+
+    --primary:#d90429;
+    --primary-dark:#9d0208;
+    --secondary:#ef233c;
+    --white:#ffffff;
+    --light:#f8f9fa;
+    --gray:#888;
+    --black:#1b1b1b;
+
+    --shadow:0 15px 40px rgba(0,0,0,.12);
+
+    --radius:18px;
+
+    --transition:.35s ease;
+
+}
+
+body.dark{
+
+    --white:#181818;
+    --light:#232323;
+    --black:#ffffff;
+    --gray:#c9c9c9;
+
+}
+
+/*=========================
+        RESET
+==========================*/
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    text-decoration:none;
+    list-style:none;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:var(--light);
+
+    color:var(--black);
+
+    overflow-x:hidden;
+
+    transition:.4s;
+
+}
+
+img{
+
+    width:100%;
+
+    display:block;
+
+}
+
+button{
+
+    font-family:inherit;
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+}
+
+/*=========================
+        HEADER
+==========================*/
+
+header{
+
+    width:100%;
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    padding:20px 8%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    backdrop-filter:blur(15px);
+
+    background:rgba(255,255,255,.75);
+
+    z-index:1000;
+
+    transition:.4s;
+
+}
+
+body.dark header{
+
+    background:rgba(20,20,20,.75);
+
+}
+
+.logo{
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:28px;
+    font-weight:700;
+    color:var(--primary);
+
+}
+
+.logo img{
+
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    object-fit:cover;
+    transition:.4s;
+
+}
+
+.logo img:hover{
+
+    transform:rotate(360deg);
+
+}
+nav ul{
+
+    display:flex;
+
+    gap:35px;
+
+}
+
+nav a{
+
+    color:var(--black);
+
+    font-weight:500;
+
+    position:relative;
+
+}
+
+nav a::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:0;
+
+    height:3px;
+
+    background:var(--primary);
+
+    left:0;
+
+    bottom:-8px;
+
+    transition:.3s;
+
+}
+
+nav a:hover::after{
+
+    width:100%;
+
+}
+
+.header-buttons{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+#themeBtn{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    background:var(--white);
+
+    color:var(--primary);
+
+    box-shadow:var(--shadow);
+
+    transition:.3s;
+
+}
+
+#themeBtn:hover{
+
+    transform:rotate(180deg);
+
+}
+
+.order-btn{
+
+    padding:13px 28px;
+
+    border-radius:40px;
+
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+
+    color:#fff;
+
+    font-weight:600;
+
+    transition:.35s;
+
+}
+
+.order-btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 15px 35px rgba(217,4,41,.35);
+
+}
+
+.menu-btn{
+
+    display:none;
+
+    font-size:30px;
+
+    cursor:pointer;
+
+}
+
+/*=========================
+        HERO
+==========================*/
+
+.hero{
+
+    min-height:100vh;
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    align-items:center;
+
+    gap:60px;
+
+    padding:120px 8%;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.left{
+
+    z-index:5;
+
+}
+
+.tag{
+
+    display:inline-block;
+
+    background:#ffe5e5;
+
+    color:var(--primary);
+
+    padding:10px 22px;
+
+    border-radius:40px;
+
+    font-size:14px;
+
+    margin-bottom:20px;
+
+}
+
+.left h1{
+
+    font-size:65px;
+
+    line-height:1.15;
+
+    margin-bottom:20px;
+
+}
+
+.left p{
+
+    color:var(--gray);
+
+    line-height:1.8;
+
+    margin-bottom:35px;
+
+}
+
+.hero-buttons{
+
+    display:flex;
+
+    gap:20px;
+
+}
+
+.primary{
+
+    padding:16px 35px;
+
+    border-radius:50px;
+
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+
+    color:white;
+
+    font-size:16px;
+
+    transition:.35s;
+
+}
+
+.primary:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 18px 40px rgba(217,4,41,.35);
+
+}
+
+.secondary{
+
+    padding:16px 35px;
+
+    border-radius:50px;
+
+    background:transparent;
+
+    border:2px solid var(--primary);
+
+    color:var(--primary);
+
+    transition:.35s;
+
+}
+
+.secondary:hover{
+
+    background:var(--primary);
+
+    color:#fff;
+
+}
+/*=========================
+        RIGHT SIDE
+==========================*/
+
+.right{
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    z-index:5;
+
+}
+
+.image-box{
+
+    width:520px;
+    height:520px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:radial-gradient(circle,#ffd7d7,#ffffff);
+    box-shadow:0 30px 60px rgba(217,4,41,.20);
+    animation:floatImage 4s ease-in-out infinite;
+
+}
+
+body.dark .image-box{
+
+    background:radial-gradient(circle,#2d2d2d,#181818);
+
+}
+
+.image-box img{
+
+    width:90%;
+    animation:rotatePizza 18s linear infinite;
+
+}
+
+/*=========================
+        SOCIAL
+==========================*/
+
+.social{
+
+    display:flex;
+    gap:18px;
+    margin-top:45px;
+
+}
+
+.social a{
+
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:white;
+    color:var(--primary);
+    font-size:20px;
+    box-shadow:var(--shadow);
+    transition:.35s;
+
+}
+
+body.dark .social a{
+
+    background:#242424;
+
+}
+
+.social a:hover{
+
+    transform:translateY(-8px) scale(1.08);
+    background:var(--primary);
+    color:white;
+
+}
+
+/*=========================
+        BACKGROUND
+==========================*/
+
+.circle{
+
+    position:absolute;
+    border-radius:50%;
+    filter:blur(3px);
+    opacity:.15;
+
+}
+
+.circle.one{
+
+    width:420px;
+    height:420px;
+    background:#ff4d6d;
+    top:-150px;
+    right:-100px;
+    animation:moveCircle1 9s infinite alternate;
+
+}
+
+.circle.two{
+
+    width:320px;
+    height:320px;
+    background:#d90429;
+    bottom:-120px;
+    left:-120px;
+    animation:moveCircle2 8s infinite alternate;
+
+}
+
+.circle.three{
+
+    width:220px;
+    height:220px;
+    background:#ef233c;
+    top:45%;
+    left:40%;
+    animation:pulseCircle 5s infinite;
+
+}
+
+/*=========================
+      FLOATING ICONS
+==========================*/
+
+.floating{
+
+    position:fixed;
+    color:var(--primary);
+    font-size:28px;
+    opacity:.18;
+    pointer-events:none;
+    z-index:1;
+
+}
+
+.chili{
+
+    top:20%;
+    left:5%;
+    animation:float1 6s infinite;
+
+}
+
+.pizza{
+
+    top:75%;
+    left:10%;
+    animation:float2 7s infinite;
+
+}
+
+.fire{
+
+    top:25%;
+    right:6%;
+    animation:float3 5s infinite;
+
+}
+
+.star{
+
+    bottom:10%;
+    right:15%;
+    animation:float4 6s infinite;
+
+}
+
+/*=========================
+      ANIMATIONS
+==========================*/
+
+@keyframes floatImage{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-18px);
+
+    }
+
+}
+
+@keyframes rotatePizza{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+@keyframes spinPizza{
+
+    from{
+
+        transform:rotate(0);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+@keyframes moveCircle1{
+
+    from{
+
+        transform:translate(0,0);
+
+    }
+
+    to{
+
+        transform:translate(-60px,40px);
+
+    }
+
+}
+
+@keyframes moveCircle2{
+
+    from{
+
+        transform:translate(0,0);
+
+    }
+
+    to{
+
+        transform:translate(50px,-30px);
+
+    }
+
+}
+
+@keyframes pulseCircle{
+
+    0%,100%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.25);
+
+    }
+
+}
+
+@keyframes float1{
+
+    0%,100%{
+
+        transform:translateY(0) rotate(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-25px) rotate(25deg);
+
+    }
+
+}
+
+@keyframes float2{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(20px);
+
+    }
+
+}
+
+@keyframes float3{
+
+    0%,100%{
+
+        transform:translateX(0);
+
+    }
+
+    50%{
+
+        transform:translateX(-20px);
+
+    }
+
+}
+
+@keyframes float4{
+
+    0%,100%{
+
+        transform:translateY(0) scale(1);
+
+    }
+
+    50%{
+
+        transform:translateY(-20px) scale(1.2);
+
+    }
+
+}
+
+/*=========================
+      RESPONSIVE
+==========================*/
+
+@media(max-width:992px){
+
+    .hero{
+
+        grid-template-columns:1fr;
+        text-align:center;
+
+    }
+
+    .left h1{
+
+        font-size:48px;
+
+    }
+
+    .hero-buttons,
+    .social{
+
+        justify-content:center;
+
+    }
+
+    .image-box{
+
+        width:380px;
+        height:380px;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    nav{
+
+        display:none;
+
+    }
+
+    .menu-btn{
+
+        display:block;
+
+    }
+
+    .left h1{
+
+        font-size:38px;
+
+    }
+
+    .image-box{
+
+        width:300px;
+        height:300px;
+
+    }
+
+    header{
+
+        padding:18px 6%;
+
+    }
+
+}
+/*=========================
+      JS CLASSES
+==========================*/
+
+.hidden{
+
+    opacity:0;
+
+    transform:translateY(60px);
+
+    transition:1s;
+
+}
+
+.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+/*=========================
+      TOP BUTTON
+==========================*/
+
+#topBtn{
+
+    position:fixed;
+
+    right:25px;
+
+    bottom:25px;
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    border:none;
+
+    background:linear-gradient(135deg,#d90429,#ef233c);
+
+    color:white;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:.4s;
+
+    box-shadow:0 15px 35px rgba(217,4,41,.35);
+
+    z-index:999;
+
+}
+
+#topBtn:hover{
+
+    transform:translateY(-5px);
+
+}
+/* ====================================================
+   تنسيق السلة الجانبية (Cart Sidebar)
+==================================================== */
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px; /* تكون مخفية تماماً خارج الشاشة جهة اليمين */
+    width: 380px;
+    height: 100%;
+    background-color: var(--white, #fff);
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    z-index: 9999; /* للتأكد من ظهورها فوق كل عناصر الموقع */
+    transition: right 0.4s ease; /* أنيميشن سلس أثناء الفتح والإغلاق */
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    direction: rtl; /* لتكون الكتابة متناسقة باللغة العربية */
+}
+
+/* الكلاس السحري الذي يضيفه الجافا سكريبت ليجعل السلة تظهر */
+.cart-sidebar.open {
+    right: 0; /* تتحرك لتظهر بالكامل داخل الشاشة */
+}
+
+/* خلفية التنبيه (Toast Notification) لتظهر بشكل صحيح */
+.toast-notification {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    background: #333;
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 8px;
+    z-index: 10000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+.toast-notification.show-toast {
+    opacity: 1;
+    visibility: visible;
+}
+/* ====================================================
+   تنسيق السلة الجانبية الاحترافي (Cart Sidebar)
+==================================================== */
+:root {
+    --cart-bg: #ffffff;
+    --cart-text: #1a1a1a;
+    --cart-border: rgba(0, 0, 0, 0.08);
+    --cart-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+}
+
+/* التوافق التلقائي مع الوضع المظلم Dark Mode */
+body.dark {
+    --cart-bg: #1e1e1e;
+    --cart-text: #f5f5f5;
+    --cart-border: rgba(255, 255, 255, 0.08);
+    --cart-shadow: -5px 0 25px rgba(0, 0, 0, 0.4);
+}
+
+/* الهيكل الرئيسي للسلة */
+/* ====================================================
+   تعديل السلة الجانبية لتفتح من اليسار (الشمال)
+==================================================== */
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    left: -420px; /* جعلناها left وتكون مخفية خارج الشاشة يساراً */
+    width: 400px;
+    max-width: 100%;
+    height: 100%;
+    background-color: var(--cart-bg);
+    box-shadow: 5px 0 25px rgba(0, 0, 0, 0.15); /* عكسنا اتجاه الظل ليناسب اليسار */
+    z-index: 99999;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    direction: rtl; /* تظل الكتابة عربية متناسقة من اليمين لليسار داخلياً */
+    font-family: 'Poppins', 'Cairo', sans-serif;
+}
+
+/* كلاس الفتح السحري من اليسار */
+.cart-sidebar.open {
+    left: 0; /* تتحرك لتظهر من جهة الشمال */
+    right: auto; /* تأكيد إلغاء أي يمين قديم */
+}
+
+
+/* رأس السلة */
+.cart-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--cart-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--cart-bg);
+}
+
+.cart-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--cart-text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cart-header h3 i {
+    color: #e63946; /* لون مميز لأيقونة السلة */
+}
+
+/* زر الإغلاق (X) */
+.close-cart-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: var(--cart-text);
+    cursor: pointer;
+    transition: transform 0.2s;
+    line-height: 1;
+}
+
+.close-cart-btn:hover {
+    transform: scale(1.1) rotate(90deg);
+    color: #e63946;
+}
+
+/* جسم السلة (قائمة المنتجات) */
+.cart-items-body {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto; /* سكرول داخلي لو المنتجات كثيرة */
+}
+
+/* رسالة السلة فارغة */
+.empty-cart-msg {
+    text-align: center;
+    color: #888;
+    font-size: 15px;
+    margin-top: 40px;
+}
+
+/* عنصر المنتج داخل السلة */
+.cart-item {
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid var(--cart-border);
+    transition: all 0.3s ease;
+}
+
+body.dark .cart-item {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.cart-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* أزرار زيادة ونقص الكمية (+ و -) */
+.cart-item button {
+    transition: all 0.2s ease !important;
+}
+
+.cart-item button:hover {
+    background: #e63946 !important;
+    color: white !important;
+    border-color: #e63946 !important;
+}
+
+/* أسفل السلة (الفاتورة والأزرار) */
+.cart-footer {
+    padding: 20px;
+    border-top: 1px solid var(--cart-border);
+    background-color: var(--cart-bg);
+}
+
+.total-price-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--cart-text);
+}
+
+#cartTotalSum {
+    color: #e63946;
+    font-size: 18px;
+}
+
+/* تأثيرات أزرار التشيك أوت (واتساب وإتصال) */
+.checkout-btn, .call-btn {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.checkout-btn:hover {
+    background: #1ebd54 !important; /* اللون الأخضر للواتساب يتوهج قليلاً */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(37, 211, 102, 0.3);
+}
+
+.call-btn:hover {
+    background: var(--cart-text) !important;
+    color: var(--cart-bg) !important;
+    transform: translateY(-2px);
+}
+
+/* ====================================================
+   تنسيق زر السلة العائم والتنبيهات (Toast)
+==================================================== */
+.cart-toggle-btn {
+    position: fixed;
+    bottom: 25px;
+    left: 25px; /* تم التعديل من right إلى left */
+    width: 60px;
+    height: 60px;
+    background: #e63946;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    transition: all 0.3s ease;
+}
+
+/* تعديل موقع البادج (الرقم التنبيهي فوق الزر) ليناسب الجانب الأيسر */
+.cart-badge {
+    position: absolute;
+    top: -3px;
+    right: -3px; /* تم تعديلها لتكون متناسقة */
+    background: #ffffff;
+    color: #e63946;
+    border: 2px solid #e63946;
+    font-size: 12px;
+    font-weight: bold;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cart-toggle-btn:hover {
+    transform: scale(1.1) rotate(-10deg);
+}
+
+
+/* التنبيهات المنبثقة التلقائية */
+.toast-notification {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    background: #1a1a1a;
+    color: #ffffff;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    z-index: 100000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.toast-notification.show-toast {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}

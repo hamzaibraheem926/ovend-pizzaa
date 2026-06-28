@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oven’d pizza</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!--================ HEADER ================-->
+    <header>
+        <div class="logo">
+            <img src="ovend'pizza.jpg" alt="Restaurant Logo">
+            <span>Oven’d pizza</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="header-buttons">
+            <button id="themeBtn">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <button class="order-btn">
+                Order Now
+            </button>
+        </div>
+        <div class="menu-btn">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </header>
+
+    <!--================ HERO ================-->
+    <section class="hero">
+        <div class="circle one"></div>
+        <div class="circle two"></div>
+        <div class="circle three"></div>
+        <div class="left">
+            <span class="tag">HOT & FRESH</span>
+            <h1>
+                بيتزا ولا أروع على الإطلاق
+                <br>
+                معموله بحب كده من القلب للقلب
+            </h1>
+            <p>مكونات فريش، عجينة مقرمشة، وطعم هيفضل في دماغك مش هتنساه</p>
+
+            <div class="hero-buttons">
+                <button class="primary order-btn">
+                    Order Now
+                </button>
+                <button class="secondary" onclick="window.location.href='menu.html'">
+                    View Menu
+                </button>
+            </div>
+
+            <div class="social">
+                <a href="https://www.facebook.com/share/14eNhv8CZwP/"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/ovendpizza?igsh=MWs0emZoMm9qZTJwcA=="><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.tiktok.com/@ovendpizza?_r=1&_t=ZS-97LGCNAHHy3"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+
+        <div class="right">
+            <div class="image-box">
+                <img src="kkk.png" alt="Pizza">
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Icons -->
+    <div class="floating chili"><i class="fa-solid fa-pepper-hot"></i></div>
+    <div class="floating pizza"><i class="fa-solid fa-pizza-slice"></i></div>
+    <div class="floating fire"><i class="fa-solid fa-fire"></i></div>
+    <div class="floating star"><i class="fa-solid fa-star"></i></div>
+
+    <!-- ==================================================== -->
+    <!-- 🛒 الجزء الناقص: السلة الجانبية والإشعارات لتشغيل الأزرار -->
+    <!-- ==================================================== -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-shopping-basket"></i> سلة المأكولات</h3>
+            <button id="closeCartBtn" class="close-cart-btn">&times;</button>
+        </div>
+        <div id="cartItemsList" class="cart-items-body">
+            <!-- المنتجات تظهر هنا تلقائياً عبر الـ JS -->
+        </div>
+        <div class="cart-footer">
+            <div class="total-price-box">
+                <span>المجموع الإجمالي:</span>
+                <span id="cartTotalSum">0.00 ر.س</span>
+            </div>
+            <div id="cartButtonsContainer">
+                <!-- أزرار الواتساب والاتصال تظهر هنا ديناميكياً -->
+            </div>
+        </div>
+    </div>
+
+    <!-- زر السلة العائم الصغير (مفيد جداً في الموبايل) -->
+    <button id="cartToggleBtn" class="cart-toggle-btn">
+        <i class="fa-solid fa-basket-shopping"></i>
+        <span id="cartBadge" class="cart-badge">0</span>
+    </button>
+
+    <!-- عنصر التنبيه (Toast) يظهر عند الإضافة أو عند التنبيه بالسلة الفارغة -->
+    <div id="toastNotification" class="toast-notification"></div>
+
+    <!-- استدعاء ملفات الجافا سكريبت بالترتيب الصحيح -->
+    <script src="gallery.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
